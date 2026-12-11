@@ -12,8 +12,8 @@ if(!$show_sumate){
     return;
 }
 // Creamos las variables que mandan a llamar la info
-$sumate_title = get_theme_mod('cigu_sumate_title', 'Quieres formar parte de la CIGU?');
-$sumate_desc  = get_theme_mod('cigu_sumate_desc',  'Súmate a nuestro becariado, servicio social y voluntariado para construir juntas y juntos una universidad más igualitaria.');
+$sumate_title = get_theme_mod('cigu_sumate_title', '¿Quieres formar parte de la CIGU?');
+$sumate_desc  = get_theme_mod('cigu_sumate_desc', 'Súmate a nuestro voluntariado, becariado y servicio social para construir juntas y juntos una universidad más igualitaria, libre de discriminación y violencia.');
 $sumate_btn   = get_theme_mod('cigu_sumate_btn_text', 'Súmate');  
 $sumate_url   = get_theme_mod('cigu_sumate_btn_url', '#');
 ?>

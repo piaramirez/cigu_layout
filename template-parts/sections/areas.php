@@ -1,15 +1,14 @@
 <?php
 /**
- * Template Part: Sección Próximos Eventos.
+ * Template Part: Sección Nuestras Áreas de Trabajo.
  *
- * Renderiza el contenedor de próximos eventos. Si el plugin de eventos CIGU
- * está activo, ejecuta su shortcode; de lo contrario, muestra la maqueta base.
+ * Renderiza las tarjetas de áreas de trabajo obteniendo sus valores desde el Personalizador de WordPress.
  *
  * @package    cigu-theme
  * @subpackage Template_Parts\Sections
  * @author     Área de Sistemas CIGU
  * @since      1.0.0
- * @link       https://developer.wordpress.org/reference/functions/do_shortcode/
+ * @link       https://developer.wordpress.org/reference/functions/get_theme_mod/
  */
 if(!defined('ABSPATH')){
     exit;
@@ -22,33 +21,33 @@ if(!$show_areas){
     return;
 }
 /**
- * @var string  $areas_title Es el título principal de la sección 
+ * @var string  $areas_title Es el título principal de la sección
  */
-$areas_title = get_theme_mod('cigu_areas_section_title', 'Nuestra Área de trabajo');
+$areas_title = get_theme_mod('cigu_area_section_title', 'Nuestras Áreas de Trabajo');
 /**
- * @var array<int array<string, string>> $areas_defaults datos por defectos de las áreas
+ * @var array<int, array<string, string>> $areas_defaults datos por defecto de las áreas
  */
 $areas_defaults = array(
 	1 => array(
 		'icon'      => 'fa-balance-scale',
-		'title'     => 'Políticas de Igualdad',
-		'desc'      => 'Desarrollo e implementación de políticas institucionales para promover la igualdad de género en todos los ámbitos universitarios.',
+		'title'     => 'Políticas de igualdad',
+		'desc'      => 'Desarrollo e implementación de políticas institucionales para promover la igualdad de género y la no discriminación en todos los ámbitos universitarios.',
 		'link_text' => 'Ver políticas',
-		'url'       => '#',
+		'url'       => '#conoce-la-cigu',
 	),
 	2 => array(
 		'icon'      => 'fa-graduation-cap',
-		'title'     => 'Formación y Capacitación',
-		'desc'      => 'Programas de formación en perspectiva de género, derechos humanos y prevención de la violencia para toda la comunidad universitaria.',
-		'link_text' => 'Ver programas',
-		'url'       => '#',
+		'title'     => 'Formación y cursos',
+		'desc'      => 'Cursos y programas de formación en perspectiva de género, derechos humanos y prevención de la violencia para comunidad UNAM, docentes UNAM y público general.',
+		'link_text' => 'Ver cursos',
+		'url'       => '#cursos',
 	),
 	3 => array(
 		'icon'      => 'fa-hands-helping',
-		'title'     => 'Prevención, Atención y Asesoría',
-		'desc'      => 'Servicios de atención, asesoría y acompañamiento para personas que enfrentan situaciones de violencia o discriminación.',
-		'link_text' => 'Conoce los servicios',
-		'url'       => '#',
+		'title'     => 'Prevención, atención y asesoría',
+		'desc'      => 'Acciones de prevención, orientación y acompañamiento comunitario a través de las POCs y las CInIGs para construir espacios libres de violencia.',
+		'link_text' => 'Conoce más',
+		'url'       => '#prevencion-atencion-asesoria',
 	),
 );
 ?>

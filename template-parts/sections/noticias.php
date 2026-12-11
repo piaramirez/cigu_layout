@@ -38,42 +38,46 @@ $btn_top =  round($img_height / 2);
 
 $defaults = array(
     1 => array(
-        'img'   => 'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1200&q=80',
-        'tag'   => 'Noticia',
-        'title' => 'Foro: Mujeres en la Ciencia 2026',
-        'desc'  => 'Investigadoras de la UNAM compartirán experiencias y retos para cerrar la brecha de género en STEM.',
-        'url'   => '#',
+        'img'       => 'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1200&q=80',
+        'tag'       => 'Noticia',
+        'title'     => 'Foro: Mujeres en la Ciencia 2026',
+        'desc'      => 'Investigadoras de la UNAM compartirán experiencias y retos para cerrar la brecha de género en STEM.',
+        'url'       => '#',
+        'link_text' => 'Leer más',
     ),
     2 => array(
-        'img'   => 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80',
-        'tag'   => 'Curso',
-        'title' => 'Nuevo curso: Lenguaje Inclusivo',
-        'desc'  => 'Inscripciones abiertas para la comunidad UNAM. Modalidad híbrida y con constancia oficial.',
-        'url'   => '#',
+        'img'       => 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80',
+        'tag'       => 'Curso',
+        'title'     => 'Nuevo curso: Lenguaje Inclusivo',
+        'desc'      => 'Inscripciones abiertas para la comunidad UNAM. Modalidad híbrida y con constancia oficial.',
+        'url'       => '#',
+        'link_text' => 'Leer más',
     ),
     3 => array(
-        'img'   => 'https://images.unsplash.com/photo-1590650153855-d9e808231d41?auto=format&fit=crop&w=1200&q=80',
-        'tag'   => 'Publicación',
-        'title' => 'Violeta y Oro: nueva edición',
-        'desc'  => 'Ya está disponible el número más reciente de nuestra revista sobre igualdad de género.',
-        'url'   => '#',
+        'img'       => 'https://images.unsplash.com/photo-1590650153855-d9e808231d41?auto=format&fit=crop&w=1200&q=80',
+        'tag'       => 'Podcast',
+        'title'     => 'Podcast Violeta y Oro: nuevo episodio',
+        'desc'      => 'Escucha las conversaciones semanales sobre igualdad de género, derechos humanos y vida universitaria cada domingo a las 11:00 AM.',
+        'url'       => '#actividades-podcast',
+        'link_text' => 'Escuchar episodio',
     ),
 );
 ?>
-<!-- Carrucel de Actividades destacadas -->
-<section class="news-carousel-section" aria-labelledby="noticias-title">
+<!-- Carrusel de Actividades Destacadas -->
+<section class="news-carousel-section" aria-labelledby="actividades-destacadas-title">
     <div class="container">
         <div class="section-title">
-            <h2 id="noticias-title"><?php echo esc_html($section_title); ?></h2>
+            <h2 id="actividades-destacadas-title"><?php echo esc_html($section_title); ?></h2>
         </div>
         <div class="carousel" id="newsCarousel" style="max-width: <?php echo esc_attr($max_width); ?>px;" role="region" aria-roledescription="carrusel" aria-label="<?php echo esc_attr($section_title); ?>" tabindex="0">
             <div class="carousel-track" id="carouselTrack">
                 <?php for ($i = 1; $i <= $slides_count; $i++) :
-                    $def_img   = isset($defaults[$i]) ? $defaults[$i]['img'] : '';
-                    $def_tag   = isset($defaults[$i]) ? $defaults[$i]['tag'] : 'Actividad';
-                    $def_title = isset($defaults[$i]) ? $defaults[$i]['title'] : "Actividad Destacada $i";
-                    $def_desc  = isset($defaults[$i]) ? $defaults[$i]['desc'] : '';
-                    $def_url   = isset($defaults[$i]) ? $defaults[$i]['url'] : '#';
+                    $def_img       = isset($defaults[$i]) ? $defaults[$i]['img'] : '';
+                    $def_tag       = isset($defaults[$i]) ? $defaults[$i]['tag'] : 'Actividad';
+                    $def_title     = isset($defaults[$i]) ? $defaults[$i]['title'] : "Actividad Destacada $i";
+                    $def_desc      = isset($defaults[$i]) ? $defaults[$i]['desc'] : '';
+                    $def_url       = isset($defaults[$i]) ? $defaults[$i]['url'] : '#';
+                    $def_link_text = isset($defaults[$i]['link_text']) ? $defaults[$i]['link_text'] : 'Leer más';
                     $img   = get_theme_mod("cigu_slide_{$i}_img", $def_img);
                     $tag   = get_theme_mod("cigu_slide_{$i}_tag", $def_tag);
                     $title = get_theme_mod("cigu_slide_{$i}_title", $def_title);
@@ -100,7 +104,7 @@ $defaults = array(
                                 <p><?php echo esc_html($desc); ?></p>
                             <?php endif; ?>
                             <a href="<?php echo esc_url($url); ?>" class="card-link">
-                                Leer más <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                <?php echo esc_html($def_link_text); ?> <i class="fas fa-arrow-right" aria-hidden="true"></i>
                                 <span class="sr-only"> sobre <?php echo esc_html($title); ?></span>
                             </a>
                         </div>
@@ -108,20 +112,25 @@ $defaults = array(
                 <?php endfor; ?>
             </div>
             <?php if ($slides_count > 1) : ?>
-                <button class="carousel-btn prev" style="top: <?php echo esc_attr($btn_top); ?>px;" aria-label="Noticia anterior">
-                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                <button type="button" class="carousel-btn prev" style="top: <?php echo esc_attr($btn_top); ?>px;" aria-label="Actividad anterior">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 </button>
-                <button class="carousel-btn next" style="top: <?php echo esc_attr($btn_top); ?>px;" aria-label="Siguiente noticia">
-                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                <button type="button" class="carousel-btn next" style="top: <?php echo esc_attr($btn_top); ?>px;" aria-label="Siguiente actividad">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </button>
-                <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Seleccionar noticia">
-                    <?php for ($i = 1; $i <= $slides_count; $i++) : ?>
-                        <button class="dot <?php echo $i === 1 ? 'active' : ''; ?>"
-                                role="tab"
-                                aria-selected="<?php echo $i === 1 ? 'true' : 'false'; ?>"
-                                aria-label="<?php echo esc_attr("Noticia $i"); ?>"
-                                <?php if ($i === 1) echo 'aria-current="true"'; ?>></button>
-                    <?php endfor; ?>
+                <div class="carousel-controls">
+                    <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Seleccionar actividad destacada">
+                        <?php for ($i = 1; $i <= $slides_count; $i++) : ?>
+                            <button type="button" class="dot <?php echo $i === 1 ? 'active' : ''; ?>"
+                                    role="tab"
+                                    aria-selected="<?php echo $i === 1 ? 'true' : 'false'; ?>"
+                                    aria-label="<?php echo esc_attr("Actividad $i"); ?>"
+                                    <?php if ($i === 1) echo 'aria-current="true"'; ?>></button>
+                        <?php endfor; ?>
+                    </div>
+                    <button type="button" class="carousel-pause-btn" id="carouselPauseBtn" aria-pressed="false" aria-label="Pausar carrusel">
+                        <i class="fas fa-pause" aria-hidden="true"></i> <span>Pausar</span>
+                    </button>
                 </div>
             <?php endif; ?>
         </div>
