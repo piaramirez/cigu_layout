@@ -48,8 +48,8 @@ $resources_defaults = array(
 	),
 	3 => array(
 		'icon'     => 'fa-chart-bar',
-		'title'    => 'Informe Estadístico 2023',
-		'desc'     => 'Datos estadísticos sobre igualdad de género, participación y casos atendidos en la comunidad universitaria.',
+		'title'    => 'Informe Estadístico 2026',
+		'desc'     => 'Datos estadísticos sobre igualdad de género, participación y avances institucionales en la comunidad universitaria.',
 		'btn_text' => 'Descargar PDF',
 		'url'      => '#',
 	),
@@ -68,7 +68,7 @@ $resources_defaults = array(
 				$title    = get_theme_mod( "cigu_resource_{$i}_title", $resources_defaults[ $i ]['title'] );
 				$desc     = get_theme_mod( "cigu_resource_{$i}_desc", $resources_defaults[ $i ]['desc'] );
 				$btn_text = get_theme_mod( "cigu_resource_{$i}_btn_text", $resources_defaults[ $i ]['btn_text'] );
-				$url      = get_theme_mod( "cigu_resource_{$i}_url", $resources_defaults[ $i ]['url'] );
+				$url      = get_theme_mod( "cigu_resource_{$i}_btn_url", $resources_defaults[ $i ]['url'] );
 				?>
 				<div class="resource-card">
 					<div class="resource-icon">
