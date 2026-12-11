@@ -76,7 +76,7 @@ function cigu_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'cigu_hero_desc',
 		array(
-			'default'           => 'Promovemos la igualdad de género, el respeto a los derechos humanos y la erradicación de la violencia en la comunidad universitaria.',
+			'default'           => 'La Coordinación para la Igualdad de Género (CIGU) de la UNAM impulsa la igualdad, la no discriminación y la no violencia en la comunidad universitaria mediante políticas institucionales, formación, prevención y acompañamiento.',
 			'sanitize_callback' => 'sanitize_textarea_field',
 		)
 	);
@@ -92,7 +92,7 @@ function cigu_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'cigu_hero_btn_text',
 		array(
-			'default'           => 'Conoce nuestros programas',
+			'default'           => 'Conoce más →',
 			'sanitize_callback' => 'sanitize_text_field',
 		)
 	);
@@ -109,7 +109,7 @@ function cigu_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'cigu_hero_btn_url',
 		array(
-			'default'           => '#areas-title',
+			'default'           => '#conoce-la-cigu',
 			'sanitize_callback' => 'esc_url_raw',
 		)
 	);
@@ -175,7 +175,7 @@ function cigu_customize_register( $wp_customize ) {
     ));
 	// Nos permite editar si queremos editar el título
 	$wp_customize->add_setting('cigu_carousel_section_title', array(
-			'default'				=> 'Carrusel',
+			'default'				=> 'Actividades Destacadas',
 			'sanitize_callback'		=> 'sanitize_text_field',
 	));
 	$wp_customize->add_control('cigu_carousel_section_title', array(
@@ -238,8 +238,8 @@ function cigu_customize_register( $wp_customize ) {
 	$slide_defaults = array(
 		1 => array(
 			'img'		=> 'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1200&q=80',
-			'tag'		=> 'Noticias',
-			'title'		=> 'Foro Muejeres en la Ciencia 2026',
+			'tag'		=> 'Noticia',
+			'title'		=> 'Foro: Mujeres en la Ciencia 2026',
 			'desc'		=> 'Investigadoras de la UNAM compartirán experiencias y retos para cerrar la brecha de género en STEM.',
             'url'   	=> '#',
 		),
@@ -252,10 +252,10 @@ function cigu_customize_register( $wp_customize ) {
         ),
         3 => array(
             'img'   => 'https://images.unsplash.com/photo-1590650153855-d9e808231d41?auto=format&fit=crop&w=1200&q=80',
-            'tag'   => 'Publicación',
-            'title' => 'Violeta y Oro: nueva edición',
-            'desc'  => 'Ya está disponible el número más reciente de nuestra revista sobre igualdad de género.',
-            'url'   => '#',
+            'tag'   => 'Podcast',
+            'title' => 'Podcast Violeta y Oro: nuevo episodio',
+            'desc'  => 'Escucha las conversaciones semanales sobre igualdad de género, derechos humanos y vida universitaria cada domingo a las 11:00 AM.',
+            'url'   => '#actividades-podcast',
         ),
 	);
 	// Iteración que nos permite ver el contenido del arreglo en el menú lateral y poder editar su info
@@ -327,7 +327,7 @@ function cigu_customize_register( $wp_customize ) {
 	//Muestra el lapicito cute para editar
 	if (isset($wp_customize->selective_refresh)) {
         $wp_customize->selective_refresh->add_partial('cigu_carousel_section_title', array(
-            'selector' => '#noticias-title',
+            'selector' => '#actividades-destacadas-title',
         ));
     }
 	// =====================================================
@@ -366,24 +366,24 @@ function cigu_customize_register( $wp_customize ) {
 	$areas_defaults = array(
 		1 => array(
 			'icon'      => 'fa-balance-scale',
-			'title'     => 'Políticas de Igualdad',
-			'desc'      => 'Desarrollo e implementación de políticas institucionales para promover la igualdad de género en todos los ámbitos universitarios.',
+			'title'     => 'Políticas de igualdad',
+			'desc'      => 'Desarrollo e implementación de políticas institucionales para promover la igualdad de género y la no discriminación en todos los ámbitos universitarios.',
 			'link_text' => 'Ver políticas',
-			'url'       => '#',
+			'url'       => '#conoce-la-cigu',
 		),
 		2 => array(
 			'icon'      => 'fa-graduation-cap',
-			'title'     => 'Formación y Capacitación',
-			'desc'      => 'Programas de formación en perspectiva de género, derechos humanos y prevención de la violencia para toda la comunidad universitaria.',
-			'link_text' => 'Ver programas',
-			'url'       => '#',
+			'title'     => 'Formación y cursos',
+			'desc'      => 'Cursos y programas de formación en perspectiva de género, derechos humanos y prevención de la violencia para comunidad UNAM, docentes UNAM y público general.',
+			'link_text' => 'Ver cursos',
+			'url'       => '#cursos',
 		),
 		3 => array(
 			'icon'      => 'fa-hands-helping',
-			'title'     => 'Prevención, Atención y Asesoría',
-			'desc'      => 'Servicios de atención, asesoría y acompañamiento para personas que enfrentan situaciones de violencia o discriminación.',
-			'link_text' => 'Conoce los servicios',
-			'url'       => '#',
+			'title'     => 'Prevención, atención y asesoría',
+			'desc'      => 'Acciones de prevención, orientación y acompañamiento comunitario a través de las POCs y las CInIGs para construir espacios libres de violencia.',
+			'link_text' => 'Conoce más',
+			'url'       => '#prevencion-atencion-asesoria',
 		),
 	);
 	// Iteración para registrar los controles de cada una de las 3 tarjetas
@@ -439,7 +439,7 @@ function cigu_customize_register( $wp_customize ) {
 		$wp_customize->add_control("cigu_area_{$i}_url", array(
 			'label' 		=> sprintf(__('Url de la card:', 'cigu-theme'), $i),
 			'section' 		=> 'cigu_areas_section',
-			'type'			=> 'url,'
+			'type'			=> 'url'
 		));
 	}
 
@@ -513,8 +513,8 @@ function cigu_customize_register( $wp_customize ) {
 		),
 		3 => array(
 			'icon'     => 'fa-chart-bar',
-			'title'    => 'Informe Estadístico 2023',
-			'desc'     => 'Datos estadísticos sobre igualdad de género, participación y casos atendidos en la comunidad universitaria.',
+			'title'    => 'Informe Estadístico 2026',
+			'desc'     => 'Datos estadísticos sobre igualdad de género, participación y avances institucionales en la comunidad universitaria.',
 			'btn_text' => 'Descargar PDF',
 			'url'      => '#',
 		),
@@ -603,7 +603,7 @@ function cigu_customize_register( $wp_customize ) {
 	));
 	// Editamos descripcion 
 	$wp_customize->add_setting('cigu_sumate_desc', array(
-			'default'           => 'Súmate a nuestro becariado, servicio social y voluntariado para construir juntas y juntos una universidad más igualitaria.',
+			'default'           => 'Súmate a nuestro voluntariado, becariado y servicio social para construir juntas y juntos una universidad más igualitaria, libre de discriminación y violencia.',
 			'sanitize_callback' => 'sanitize_textarea_field',
 	));
 	$wp_customize->add_control('cigu_sumate_desc', array(
