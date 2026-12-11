@@ -4,3 +4,4 @@ recursos/._*
 .DS_Store
 Thumbs.db
 *.log
+/temp
